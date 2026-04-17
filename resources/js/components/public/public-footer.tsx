@@ -13,7 +13,7 @@ export default function PublicFooter() {
     const year = new Date().getFullYear();
 
     return (
-        <footer className="relative w-full overflow-hidden bg-gradient-to-b from-primary-900 via-primary-950 to-secondary-950 text-primary-100">
+        <footer className="relative w-full overflow-hidden bg-gradient-to-b from-zinc-800 via-zinc-900 to-zinc-950 text-zinc-100">
             {/* Geometric ornament */}
             <svg
                 aria-hidden="true"
@@ -41,7 +41,7 @@ export default function PublicFooter() {
             </svg>
 
             {/* Top accent */}
-            <div className="h-1 bg-gradient-to-r from-secondary-400 via-accent-400 to-secondary-400" />
+            <div className="h-1 bg-gradient-to-r from-primary-500 via-secondary-400 to-primary-500" />
 
             <div className="relative mx-auto flex max-w-7xl flex-col items-center px-6 py-16">
                 <Link
@@ -58,7 +58,7 @@ export default function PublicFooter() {
                             />
                         </span>
                     ) : (
-                        <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-secondary-400 to-primary-400 text-white shadow-lg ring-1 ring-white/20">
+                        <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-primary-500 to-primary-700 text-white shadow-lg ring-1 ring-white/20">
                             <AppLogoIcon className="h-6 w-6" />
                         </span>
                     )}
@@ -67,17 +67,17 @@ export default function PublicFooter() {
                     </span>
                 </Link>
 
-                <p className="max-w-xl text-center text-sm leading-relaxed font-normal text-primary-200/80">
+                <p className="max-w-xl text-center text-sm leading-relaxed font-normal text-zinc-400">
                     {tagline}
                 </p>
             </div>
 
             <div className="relative border-t border-white/10">
-                <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-6 py-6 text-center text-sm font-normal text-primary-300/70 sm:flex-row">
+                <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-6 py-6 text-center text-sm font-normal text-zinc-500 sm:flex-row">
                     <p>
                         <Link
                             href="/"
-                            className="font-medium text-primary-200 transition hover:text-white"
+                            className="font-medium text-zinc-300 transition hover:text-white"
                         >
                             {name}
                         </Link>
@@ -90,7 +90,7 @@ export default function PublicFooter() {
                             href="https://ozolab.id"
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="font-semibold text-secondary-300 transition hover:text-white"
+                            className="font-semibold text-primary-400 transition hover:text-white"
                         >
                             ozolab.id
                         </a>
