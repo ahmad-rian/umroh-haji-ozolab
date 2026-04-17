@@ -1,0 +1,249 @@
+@import 'tailwindcss';
+
+@import 'tw-animate-css';
+
+@source '../views';
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+    --font-sans:
+        'Inter', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji',
+        'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-arabic: 'Amiri', serif;
+
+    --radius-lg: var(--radius);
+    --radius-md: calc(var(--radius) - 2px);
+    --radius-sm: calc(var(--radius) - 4px);
+
+    /* === Haramain Emerald (Primary) === */
+    --color-primary-50: #eefbf4;
+    --color-primary-100: #d5f5e3;
+    --color-primary-200: #aeebc9;
+    --color-primary-300: #79dba7;
+    --color-primary-400: #42c481;
+    --color-primary-500: #22a366;
+    --color-primary-600: #148351;
+    --color-primary-700: #116943;
+    --color-primary-800: #105337;
+    --color-primary-900: #0e442f;
+    --color-primary-950: #06261a;
+
+    /* === Madinah Teal (Secondary) === */
+    --color-secondary-50: #effcfb;
+    --color-secondary-100: #d7f7f5;
+    --color-secondary-200: #b4efeb;
+    --color-secondary-300: #80e2dd;
+    --color-secondary-400: #4bcdc8;
+    --color-secondary-500: #2ab3ae;
+    --color-secondary-600: #1f9190;
+    --color-secondary-700: #1e7475;
+    --color-secondary-800: #1e5d5e;
+    --color-secondary-900: #1d4d4e;
+    --color-secondary-950: #0b2e30;
+
+    /* === Raudhah Jade (Accent) === */
+    --color-accent-50: #f0fdfa;
+    --color-accent-100: #ccfbef;
+    --color-accent-200: #9af5df;
+    --color-accent-300: #5fe9cb;
+    --color-accent-400: #2dd4b3;
+    --color-accent-500: #14b89c;
+    --color-accent-600: #0d957f;
+    --color-accent-700: #0f7868;
+    --color-accent-800: #115f54;
+    --color-accent-900: #134e46;
+
+    /* === Marble Cream === */
+    --color-marble-50: #fefdfb;
+    --color-marble-100: #fdf9f3;
+    --color-marble-200: #faf2e4;
+    --color-marble-300: #f5e6ce;
+    --color-marble-400: #eed5b1;
+    --color-marble-500: #e4c08e;
+    --color-marble-600: #d4a46a;
+    --color-marble-700: #b8844f;
+    --color-marble-800: #966a42;
+    --color-marble-900: #7a5738;
+
+    /* === Sandstone (Neutral) === */
+    --color-sandstone-50: #fafaf8;
+    --color-sandstone-100: #f3f3f0;
+    --color-sandstone-200: #e6e5e1;
+    --color-sandstone-300: #d5d3cd;
+    --color-sandstone-400: #a9a69e;
+    --color-sandstone-500: #7c7972;
+    --color-sandstone-600: #5e5b55;
+    --color-sandstone-700: #474540;
+    --color-sandstone-800: #2d2b28;
+    --color-sandstone-900: #1a1917;
+    --color-sandstone-950: #0d0d0c;
+
+    /* === Sidebar semantic === */
+    --color-sidebar-bg: var(--sidebar-bg);
+    --color-sidebar-hover: var(--sidebar-hover);
+    --color-sidebar-text: var(--sidebar-text);
+    --color-sidebar-muted: var(--sidebar-muted);
+    --color-sidebar-active: var(--sidebar-active);
+    --color-sidebar-border: var(--sidebar-border);
+
+    /* === shadcn semantic variables === */
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+
+    --color-card: var(--card);
+    --color-card-foreground: var(--card-foreground);
+
+    --color-popover: var(--popover);
+    --color-popover-foreground: var(--popover-foreground);
+
+    --color-primary: var(--primary);
+    --color-primary-foreground: var(--primary-foreground);
+
+    --color-secondary: var(--secondary);
+    --color-secondary-foreground: var(--secondary-foreground);
+
+    --color-muted: var(--muted);
+    --color-muted-foreground: var(--muted-foreground);
+
+    --color-accent: var(--accent);
+    --color-accent-foreground: var(--accent-foreground);
+
+    --color-destructive: var(--destructive);
+    --color-destructive-foreground: var(--destructive-foreground);
+
+    --color-border: var(--border);
+    --color-input: var(--input);
+    --color-ring: var(--ring);
+
+    --color-chart-1: var(--chart-1);
+    --color-chart-2: var(--chart-2);
+    --color-chart-3: var(--chart-3);
+    --color-chart-4: var(--chart-4);
+    --color-chart-5: var(--chart-5);
+
+    --color-sidebar: var(--sidebar);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-accent-ui: var(--sidebar-accent);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-border-ui: var(--sidebar-border);
+    --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+    /* Haramain semantic tokens */
+    --color-bg: #fafaf8;
+    --color-surface: #ffffff;
+    --color-surface-hover: #f3f3f0;
+    --color-text: #1a1917;
+    --color-text-secondary: #474540;
+    --color-text-muted: #7c7972;
+    --color-text-inverse: #fafaf8;
+
+    --sidebar-bg: #0e442f;
+    --sidebar-hover: #116943;
+    --sidebar-text: #d5f5e3;
+    --sidebar-muted: #79dba7;
+    --sidebar-active: #2ab3ae;
+    --sidebar-border: #116943;
+
+    /* shadcn semantic tokens — tuned to Haramain palette */
+    --background: #fafaf8;
+    --foreground: #1a1917;
+    --card: #ffffff;
+    --card-foreground: #1a1917;
+    --popover: #ffffff;
+    --popover-foreground: #1a1917;
+    --primary: #22a366;
+    --primary-foreground: #ffffff;
+    --secondary: #e6e5e1;
+    --secondary-foreground: #1a1917;
+    --muted: #f3f3f0;
+    --muted-foreground: #7c7972;
+    --accent: #f0fdfa;
+    --accent-foreground: #0e442f;
+    --destructive: #ef4444;
+    --destructive-foreground: #ffffff;
+    --border: #e6e5e1;
+    --input: #e6e5e1;
+    --ring: #2ab3ae;
+    --chart-1: #22a366;
+    --chart-2: #2ab3ae;
+    --chart-3: #14b89c;
+    --chart-4: #d4a46a;
+    --chart-5: #42c481;
+    --radius: 0.625rem;
+
+    --sidebar: #0e442f;
+    --sidebar-foreground: #d5f5e3;
+    --sidebar-primary: #2ab3ae;
+    --sidebar-primary-foreground: #ffffff;
+    --sidebar-accent: #116943;
+    --sidebar-accent-foreground: #ffffff;
+    --sidebar-border: #116943;
+    --sidebar-ring: #2ab3ae;
+}
+
+.dark {
+    --color-bg: #1a1917;
+    --color-surface: #2d2b28;
+    --color-surface-hover: #474540;
+    --color-text: #f3f3f0;
+    --color-text-secondary: #d5d3cd;
+    --color-text-muted: #a9a69e;
+    --color-text-inverse: #1a1917;
+
+    --sidebar-bg: #06261a;
+    --sidebar-hover: #0e442f;
+    --sidebar-text: #aeebc9;
+    --sidebar-muted: #42c481;
+    --sidebar-active: #4bcdc8;
+    --sidebar-border: #0e442f;
+
+    --background: #1a1917;
+    --foreground: #f3f3f0;
+    --card: #2d2b28;
+    --card-foreground: #f3f3f0;
+    --popover: #2d2b28;
+    --popover-foreground: #f3f3f0;
+    --primary: #42c481;
+    --primary-foreground: #06261a;
+    --secondary: #474540;
+    --secondary-foreground: #f3f3f0;
+    --muted: #2d2b28;
+    --muted-foreground: #a9a69e;
+    --accent: #115f54;
+    --accent-foreground: #ccfbef;
+    --destructive: #ef4444;
+    --destructive-foreground: #ffffff;
+    --border: #474540;
+    --input: #474540;
+    --ring: #4bcdc8;
+    --chart-1: #42c481;
+    --chart-2: #4bcdc8;
+    --chart-3: #2dd4b3;
+    --chart-4: #eed5b1;
+    --chart-5: #79dba7;
+
+    --sidebar: #06261a;
+    --sidebar-foreground: #aeebc9;
+    --sidebar-primary: #4bcdc8;
+    --sidebar-primary-foreground: #06261a;
+    --sidebar-accent: #0e442f;
+    --sidebar-accent-foreground: #d5f5e3;
+    --sidebar-border: #0e442f;
+    --sidebar-ring: #4bcdc8;
+}
+
+@layer base {
+    * {
+        @apply border-border;
+    }
+
+    body {
+        @apply bg-background text-foreground;
+    }
+}
