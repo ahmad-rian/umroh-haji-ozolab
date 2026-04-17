@@ -1,7 +1,8 @@
 import PageHero from '@/components/public/page-hero';
+import SeoHead from '@/components/seo-head';
 import PublicLayout from '@/layouts/public-layout';
 import type { SharedData } from '@/types/auth';
-import { Head, usePage } from '@inertiajs/react';
+import { usePage } from '@inertiajs/react';
 import {
     Award,
     BookOpen,
@@ -39,7 +40,23 @@ export default function TentangKami({ stats }: Props) {
 
     return (
         <>
-            <Head title={`Tentang ${companyName}`} />
+            <SeoHead
+                title={`Tentang ${companyName}`}
+                description={`${companyName} — ${tagline}. Travel umroh dan haji terdaftar di Kementerian Agama RI sebagai PPIU & PIHK. Sudah memberangkatkan ${stats.jamaah_berangkat}+ jamaah dengan ${stats.pembimbing} pembimbing bersertifikat.`}
+                url={`${window.location.origin}/tentang-kami`}
+                jsonLd={{
+                    '@context': 'https://schema.org',
+                    '@type': 'AboutPage',
+                    name: `Tentang ${companyName}`,
+                    description: tagline,
+                    url: `${window.location.origin}/tentang-kami`,
+                    mainEntity: {
+                        '@type': 'TravelAgency',
+                        name: companyName,
+                        description: tagline,
+                    },
+                }}
+            />
 
             <PageHero
                 eyebrow="Tentang Kami"

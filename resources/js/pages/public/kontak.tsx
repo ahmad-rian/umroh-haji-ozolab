@@ -1,8 +1,9 @@
 import PageHero from '@/components/public/page-hero';
+import SeoHead from '@/components/seo-head';
 import { Button } from '@/components/ui/button';
 import PublicLayout from '@/layouts/public-layout';
 import type { SharedData } from '@/types/auth';
-import { Head, usePage } from '@inertiajs/react';
+import { usePage } from '@inertiajs/react';
 import {
     Banknote,
     Building2,
@@ -36,9 +37,30 @@ export default function Kontak() {
         );
     };
 
+    const contactJsonLd = {
+        '@context': 'https://schema.org',
+        '@type': 'TravelAgency',
+        name: companyName,
+        url: window.location.origin,
+        ...(address && {
+            address: {
+                '@type': 'PostalAddress',
+                streetAddress: address,
+                addressCountry: 'ID',
+            },
+        }),
+        ...(phone && { telephone: phone }),
+        ...(email && { email }),
+    };
+
     return (
         <>
-            <Head title={`Kontak — ${companyName}`} />
+            <SeoHead
+                title={`Kontak — ${companyName}`}
+                description={`Hubungi ${companyName} untuk konsultasi paket umroh dan haji. ${phone ? `Telepon: ${phone}. ` : ''}${email ? `Email: ${email}. ` : ''}${address ? `Alamat: ${address}.` : ''}`}
+                url={`${window.location.origin}/kontak`}
+                jsonLd={contactJsonLd}
+            />
 
             <PageHero
                 eyebrow="Hubungi Kami"

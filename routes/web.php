@@ -9,6 +9,7 @@ use App\Http\Controllers\JamaahController;
 use App\Http\Controllers\KeberangkatanController;
 use App\Http\Controllers\LaporanController;
 use App\Http\Controllers\LayananController;
+use App\Http\Controllers\LlmsTxtController;
 use App\Http\Controllers\ManasikController;
 use App\Http\Controllers\PaketController;
 use App\Http\Controllers\PembayaranController;
@@ -19,8 +20,12 @@ use App\Http\Controllers\PengaturanController;
 use App\Http\Controllers\PerlengkapanController;
 use App\Http\Controllers\PublicController;
 use App\Http\Controllers\RoleController;
+use App\Http\Controllers\SitemapController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
+
+Route::get('/sitemap.xml', SitemapController::class)->name('sitemap');
+Route::get('/llms.txt', LlmsTxtController::class)->name('llms-txt');
 
 Route::get('/', [PublicController::class, 'home'])->name('home');
 Route::get('/paket', [PublicController::class, 'paketIndex'])->name('public.paket.index');

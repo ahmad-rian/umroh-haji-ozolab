@@ -1,11 +1,12 @@
 import PublicPaketCard, {
     type PublicPaketCardProps,
 } from '@/components/public/public-paket-card';
+import SeoHead from '@/components/seo-head';
 import PublicLayout from '@/layouts/public-layout';
 import { formatRupiah, formatRupiahCompact } from '@/lib/currency';
 import { cn } from '@/lib/utils';
 import type { SharedData } from '@/types/auth';
-import { Head, Link, usePage } from '@inertiajs/react';
+import { Link, usePage } from '@inertiajs/react';
 import {
     ArrowLeft,
     Building2,
@@ -115,6 +116,7 @@ function formatTanggal(iso: string | null): string {
 export default function PaketShow({ paket, keberangkatans, related }: Props) {
     const { siteSettings } = usePage<SharedData>().props;
     const wa = siteSettings?.wa_admin_number?.replace(/\D/g, '') ?? '';
+    const companyName = siteSettings?.company_name?.trim() || 'Haramain Travel';
 
     const [activeTab, setActiveTab] = useState<TabKey>('ringkasan');
     const [activeImage, setActiveImage] = useState<string | null>(
@@ -130,9 +132,52 @@ export default function PaketShow({ paket, keberangkatans, related }: Props) {
         `Assalamualaikum, saya tertarik dengan paket *${paket.nama}* (${paket.kode}). Mohon info selengkapnya.`,
     );
 
+    const jenisLabel = JENIS_LABELS[paket.jenis] ?? paket.jenis;
+    const pageUrl = `${window.location.origin}/paket/${paket.slug}`;
+    const hargaFormatted = paket.harga_mulai
+        ? new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(paket.harga_mulai)
+        : null;
+
+    const productJsonLd = {
+        '@context': 'https://schema.org',
+        '@type': 'Product',
+        name: paket.nama,
+        description: paket.deskripsi_singkat || `Paket ${jenisLabel} ${paket.durasi_hari} hari dari ${companyName}`,
+        url: pageUrl,
+        ...(paket.thumbnail_url && { image: paket.thumbnail_url }),
+        brand: { '@type': 'Organization', name: companyName },
+        category: `Paket ${jenisLabel}`,
+        ...(paket.harga_mulai && {
+            offers: {
+                '@type': 'Offer',
+                priceCurrency: 'IDR',
+                price: paket.harga_mulai,
+                availability: 'https://schema.org/InStock',
+                seller: { '@type': 'Organization', name: companyName },
+            },
+        }),
+    };
+
+    const breadcrumbJsonLd = {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Beranda', item: window.location.origin },
+            { '@type': 'ListItem', position: 2, name: 'Paket', item: `${window.location.origin}/paket` },
+            { '@type': 'ListItem', position: 3, name: paket.nama, item: pageUrl },
+        ],
+    };
+
     return (
         <>
-            <Head title={`${paket.nama} — Paket ${JENIS_LABELS[paket.jenis] ?? paket.jenis}`} />
+            <SeoHead
+                title={`${paket.nama} — Paket ${jenisLabel}`}
+                description={paket.deskripsi_singkat || `Paket ${jenisLabel} ${paket.durasi_hari} hari${hargaFormatted ? ` mulai ${hargaFormatted}` : ''}. Hotel dekat Masjidil Haram, pembimbing bersertifikat, harga transparan. ${companyName}.`}
+                url={pageUrl}
+                image={paket.thumbnail_url}
+                type="product"
+                jsonLd={[productJsonLd, breadcrumbJsonLd]}
+            />
 
             <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-10 lg:px-8">
                 <Link

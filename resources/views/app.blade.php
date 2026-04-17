@@ -2,14 +2,22 @@
     $siteLogoPath = \App\Models\Setting::get('company_logo');
     $siteFaviconPath = \App\Models\Setting::get('company_favicon');
     $siteName = \App\Models\Setting::get('company_name') ?: config('app.name', 'Laravel');
+    $siteTagline = \App\Models\Setting::get('company_tagline') ?: 'Layanan Umroh & Haji Terpercaya';
     $siteLogoUrl = $siteLogoPath ? \Illuminate\Support\Facades\Storage::disk('public')->url($siteLogoPath) : null;
     $siteFaviconUrl = $siteFaviconPath ? \Illuminate\Support\Facades\Storage::disk('public')->url($siteFaviconPath) : null;
+    $defaultDescription = $siteName . ' — ' . $siteTagline . '. Paket umroh dan haji dengan pembimbing bersertifikat, hotel dekat Masjidil Haram & Masjid Nabawi, harga transparan.';
 @endphp
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" @class(['dark' => ($appearance ?? 'system') == 'dark'])>
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" dir="ltr" @class(['dark' => ($appearance ?? 'system') == 'dark'])>
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#1e3a5f">
+        <meta name="description" content="{{ $defaultDescription }}">
+        <meta property="og:site_name" content="{{ $siteName }}">
+        @if ($siteLogoUrl)
+            <meta property="og:image" content="{{ $siteLogoUrl }}">
+        @endif
 
         {{-- Inline script to detect system dark mode preference and apply it immediately --}}
         <script>

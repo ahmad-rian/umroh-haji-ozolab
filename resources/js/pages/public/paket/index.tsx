@@ -2,11 +2,12 @@ import PageHero from '@/components/public/page-hero';
 import PublicPaketCard, {
     type PublicPaketCardProps,
 } from '@/components/public/public-paket-card';
+import SeoHead from '@/components/seo-head';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import PublicLayout from '@/layouts/public-layout';
 import { cn } from '@/lib/utils';
-import { Head, Link, router } from '@inertiajs/react';
+import { Link, router } from '@inertiajs/react';
 import { Filter, Package as PackageIcon, Search, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
 
@@ -80,7 +81,19 @@ export default function PaketIndex({ pakets, filters, options }: Props) {
 
     return (
         <>
-            <Head title="Paket Umroh & Haji" />
+            <SeoHead
+                title="Paket Umroh & Haji"
+                description={`Pilih dari ${pakets.total} paket umroh dan haji terpercaya. Tersedia paket ekonomi hingga VIP dengan hotel dekat Masjidil Haram, pembimbing bersertifikat, dan harga transparan.`}
+                url={`${window.location.origin}/paket`}
+                type="website"
+                jsonLd={{
+                    '@context': 'https://schema.org',
+                    '@type': 'CollectionPage',
+                    name: 'Paket Umroh & Haji',
+                    description: 'Katalog lengkap paket umroh dan haji dengan berbagai pilihan kategori dan harga.',
+                    url: `${window.location.origin}/paket`,
+                }}
+            />
 
             <PageHero
                 eyebrow="Katalog Lengkap"

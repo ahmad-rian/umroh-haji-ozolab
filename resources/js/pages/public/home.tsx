@@ -1,11 +1,12 @@
 import PublicPaketCard, {
     type PublicPaketCardProps,
 } from '@/components/public/public-paket-card';
+import SeoHead from '@/components/seo-head';
 import PublicLayout from '@/layouts/public-layout';
 import { formatRupiahCompact } from '@/lib/currency';
 import { cn } from '@/lib/utils';
 import type { SharedData } from '@/types/auth';
-import { Head, Link, usePage } from '@inertiajs/react';
+import { Link, usePage } from '@inertiajs/react';
 import {
     ArrowRight,
     BadgeCheck,
@@ -133,9 +134,46 @@ export default function PublicHome({
     const companyName =
         siteSettings?.company_name?.trim() || 'Haramain Travel';
 
+    const logoUrl = siteSettings?.company_logo_url ?? null;
+    const siteUrl = window.location.origin;
+
+    const organizationJsonLd = {
+        '@context': 'https://schema.org',
+        '@type': 'TravelAgency',
+        name: companyName,
+        description: `${companyName} — Layanan umroh dan haji terpercaya. Paket umroh & haji dengan pembimbing bersertifikat, hotel dekat Masjidil Haram & Masjid Nabawi, harga transparan.`,
+        url: siteUrl,
+        ...(logoUrl && { logo: logoUrl }),
+        ...(siteSettings?.company_address && {
+            address: {
+                '@type': 'PostalAddress',
+                streetAddress: siteSettings.company_address,
+                addressCountry: 'ID',
+            },
+        }),
+        ...(siteSettings?.company_phone && { telephone: siteSettings.company_phone }),
+        ...(siteSettings?.company_email && { email: siteSettings.company_email }),
+        priceRange: 'Rp',
+        areaServed: { '@type': 'Country', name: 'Indonesia' },
+        serviceType: ['Umroh', 'Haji Reguler', 'Haji Plus', 'Haji Furoda'],
+    };
+
+    const webSiteJsonLd = {
+        '@context': 'https://schema.org',
+        '@type': 'WebSite',
+        name: companyName,
+        url: siteUrl,
+    };
+
     return (
         <>
-            <Head title={`${companyName} — Layanan Umroh & Haji Terpercaya`} />
+            <SeoHead
+                title={`${companyName} — Layanan Umroh & Haji Terpercaya`}
+                description={`${companyName} menyediakan paket umroh dan haji dengan pembimbing bersertifikat, hotel bintang 4 & 5 dekat Masjidil Haram & Masjid Nabawi, penerbangan langsung, harga transparan. Sudah memberangkatkan ${stats.jamaah_berangkat}+ jamaah.`}
+                url={siteUrl}
+                image={logoUrl}
+                jsonLd={[organizationJsonLd, webSiteJsonLd]}
+            />
 
             <Hero
                 wa={wa}

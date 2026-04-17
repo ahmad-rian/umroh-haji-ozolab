@@ -1,9 +1,10 @@
 import PageHero from '@/components/public/page-hero';
+import SeoHead from '@/components/seo-head';
 import PublicLayout from '@/layouts/public-layout';
 import { formatRupiah } from '@/lib/currency';
 import { cn } from '@/lib/utils';
 import type { SharedData } from '@/types/auth';
-import { Head, Link, usePage } from '@inertiajs/react';
+import { Link, usePage } from '@inertiajs/react';
 import {
     CalendarDays,
     GraduationCap,
@@ -101,7 +102,11 @@ export default function KeberangkatanIndex({ keberangkatans }: Props) {
 
     return (
         <>
-            <Head title="Jadwal Keberangkatan" />
+            <SeoHead
+                title="Jadwal Keberangkatan Umroh & Haji"
+                description={`Jadwal keberangkatan umroh dan haji terbaru. ${keberangkatans.length} jadwal tersedia. Pilih jadwal yang cocok dan booking lebih awal untuk mengunci harga dan kuota.`}
+                url={`${window.location.origin}/keberangkatan`}
+            />
 
             <PageHero
                 eyebrow="Jadwal Terdekat"
